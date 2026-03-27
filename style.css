@@ -1,0 +1,239 @@
+:root{
+
+  /* Layout */
+  --mobile-width: 23.4375rem;   /* 375px */
+  --desktop-width: 64rem;       /* 1024px */
+
+  /* Spacing */
+  --padding-x: ;
+  --padding-y: ;
+  --gap: ;
+
+  /* Colors */
+  --color-red-400: hsl(0, 100%, 74%);
+  --color-green-400: hsl(154, 59%, 51%);
+  --color-green-500: hsl(154, 59%, 40%);
+
+  --color-purple-700: hsl(248, 32%, 49%);
+
+  --color-gray-900: hsl(249, 10%, 26%);
+  --color-purple-350: hsl(246, 25%, 77%);
+  --color-purple-0: hsla(0, 0%, 0%, 0.218);
+
+  /* Typography */
+  --font-family-body: 'Poppins', sans-serif;
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a{
+    text-decoration: none;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    background-image: url(images/bg-intro-mobile.png);
+    background-repeat: no-repeat;
+    background-color: var(--color-red-400);
+    font-family: var(--font-family-body);
+    padding-block: 4rem;
+    padding-inline: 2rem; 
+    gap:4rem;
+    
+}
+
+.header{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+
+}
+
+.header__title{
+    line-height: 1.4;
+    color:white ;
+    font-weight: var(--font-weight-bold);
+    font-size: clamp(2rem , 4vw , 3rem);
+}
+.header__description{
+    color: white;
+}
+
+.logging{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem; 
+    
+}
+
+.logging__form{
+    width: 100%;
+    background: white;
+    outline: none;
+    border-radius: 1rem;  
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.logging__form fieldset{
+    border-radius: inherit;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; 
+}
+
+.logging__title{
+    text-align: center;
+    background-color: var(--color-purple-700);
+    color: var(--color-purple-350);
+    font-weight: var(--font-weight-medium);
+    font-size: 1rem;
+    padding-block: 1rem;
+    padding-inline: 3rem;
+    border-radius: 0.5rem; 
+    box-shadow: 0 4px 0px 0px var(--color-purple-0);
+
+}
+.logging__title span{
+    color: white;
+    font-weight: var(--font-weight-semibold);
+}
+
+
+.visual-hidden{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.logging__data{
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.logging__input{
+    width: 100%;
+    
+}
+input{
+    z-index: 1;
+    position: relative;
+    background-color: inherit;
+    border: 1px solid var(--color-gray-900);
+}
+
+.logging__input input{
+    width: 100%;
+    padding-block: 1rem; 
+    padding-inline: 1rem;
+}
+
+.logging__input img{
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translate(-50% , 50%);
+
+}
+input.error{
+    border-color:var(--color-red-400);
+}
+input.error::placeholder{
+    color: var(--color-red-400);
+    opacity: 1;
+}
+input::placeholder{
+    opacity: 0.7;   
+}
+.logging__error{
+    font-size: 0.5rem;
+    text-align: right;
+    color: var(--color-red-400);
+}
+.email-error{
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(10% ,50%);
+    color: var(--color-red-400);
+    z-index: 0;
+}
+
+.desactivate{
+    display: none ;
+}
+
+.logging__input input::placeholder{
+    color:var(--color-gray-900); 
+    font-weight: var(--font-weight-semibold);
+}
+
+.logging__button{
+    outline: none;
+    border: none;
+    background: var(--color-green-400);
+    padding-block: 1rem;
+    color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 0px 0 var(--color-green-500);
+    cursor: pointer;
+}
+.logging__terms{
+    text-align: center;
+    color: var(--color-gray-900);
+    font-size: 0.7rem; 
+}
+.logging__terms a{
+    color: var(--color-red-400);
+    font-weight: var(--font-weight-semibold);
+}
+
+.logging__button:hover{
+    opacity:0.8 ;  
+}
+
+@media (min-width:60rem) {
+
+    body{
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        height: 100dvh;
+    }
+    .header{
+        flex: 1;
+        max-width: 30rem;
+        text-align: left;
+    }
+    .logging{
+        max-width: 30rem;
+    }
+    
+}
